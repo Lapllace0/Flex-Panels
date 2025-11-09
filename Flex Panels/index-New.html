@@ -1,0 +1,259 @@
+<html>
+
+<head>
+    <title>Flex Panels Image</title>
+</head>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 600;
+        color: white;
+        text-shadow:
+            0 0 1px #000,
+            0 0 1px #000,
+            0 0 1px #000,
+            0 0 1px #000,
+            0 0 1px #000;
+    }
+
+    .Panels {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .Panel {
+        font-size: 45px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        gap: 100px;
+        width: 100vw;
+        height: 99.8vh;
+        border: 1px solid black;
+    }
+
+
+
+    .Panel1 {
+        background-image: url("assets/1.jpeg");
+        background-size: 160%;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .Panel2 {
+        background-image: url("assets/2.jpeg");
+        background-size: 200%;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .Panel3 {
+        background-image: url("assets/3.jpeg");
+        background-size: 170%;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .Panel4 {
+        background-image: url("assets/4.jpeg");
+        background-size: 170%;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .Panel5 {
+        background-image: url("assets/5.jpeg");
+        background-size: 170%;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .Panel p.hidden {
+        opacity: 0;
+        transform: translateY(0%);
+        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        pointer-events: none;
+
+    }
+
+    .panel p {
+        pointer-events: none;
+
+    }
+
+    p.active.hidden {
+        opacity: 1;
+        transition: opacity 0.1s ease-in;
+    }
+
+    .panel {
+        flex: 1;
+        transition: all 0.5s ease-in-out;
+    }
+
+    .extended {
+        background-size: 120%;
+        flex: 1.8;
+        transition: all 0.45s ease-in-out;
+    }
+
+    .panel p.hidden.move-down {
+        transform: translateY(150px) !important; 
+        transition: transform 0.4s ease-in;
+    }
+
+    .panel p.hidden.move-up {
+        transform: translateY(-150px) !important;
+        transition: transform 0.4s ease-in;
+    }
+
+
+
+</style>
+
+<body>
+    <div class="Panels">
+        <div class="Panel Panel1" onclick="clickHandle('hidden1', 'panel1')">
+            <p class="hidden1 hidden">Hey</p>
+            <p>Let's</p>
+            <p class="hidden1 hidden">Dance</p>
+        </div>
+
+        <div class="Panel Panel2" onclick="clickHandle('hidden2', 'panel2')">
+            <p class="hidden2 hidden">Give</p>
+            <p>Take</p>
+            <p class="hidden2 hidden">Recieve</p>
+        </div>
+
+        <div class="Panel Panel3" onclick="clickHandle('hidden3', 'panel3')">
+            <p class="hidden3 hidden">Experience</p>
+            <p>It</p>
+            <p class="hidden3 hidden">Today</p>
+        </div>
+
+        <div class="Panel Panel4" onclick="clickHandle('hidden4', 'panel4')">
+            <p class="hidden4 hidden">Give</p>
+            <p>All</p>
+            <p class="hidden4 hidden">You Can</p>
+        </div>
+
+        <div class="Panel Panel5" onclick="clickHandle('hidden5', 'panel5')">
+            <p class="hidden5 hidden">Life</p>
+            <p>In</p>
+            <p class="hidden5 hidden">Motion</p>
+        </div>
+    </div>
+</body>
+
+<script>
+    for (let i = 1; i <= 5; i++) {
+        let hiddenElement = document.getElementsByClassName(`hidden${i}`)
+        Array.from(hiddenElement).forEach((element, index) => {
+            element.style.opacity = '0'
+
+            if ((index + 1) % 2  == 0) {
+                element.style.transform= 'translateY(100px)'
+                // console.log(`${element.textContent}`)
+            } else if ((index + 1) % 2 !== 0 ) {
+                element.style.transform= 'translateY(-100px)'
+                // console.log(`${element.textContent}`)
+            }
+        })
+    }
+
+    function clickHandle(text, panel) {
+        displayText(text, panel)
+    }
+
+    let previousText = null
+    function displayText(text, panel) {
+        let hiddenElement = document.getElementsByClassName(`${text}`)
+        
+        if (!previousText) {
+            setTimeout(() => {
+                Array.from(hiddenElement).forEach(text => {
+                    text.classList.add('active')
+                    text.style.opacity = '1'
+                })
+                hiddenElement[0].classList.add('move-down')
+                hiddenElement[1].classList.add('move-up')
+            }, 500);
+            extendedPanel(text,panel)
+            console.log('previous tidak ada')
+        }
+        
+        if (previousText) {
+            if (previousText == hiddenElement) {
+                Array.from(previousText).forEach(text => {
+                    text.classList.remove('active')
+                    text.style.opacity = '0'
+                    // console.log(`text ${text.textContent} dihapus`)    
+                })
+                previousText[0].classList.remove('move-down')
+                previousText[1].classList.remove('move-up')
+                setTimeout(() => {
+                    extendedPanel(text,panel)
+                }, 501);
+                previousText = null
+                console.log('previous sama dengan hidden')
+                return
+            }
+            if (previousText != hiddenElement) {
+                Array.from(previousText).forEach(text => {
+                    setTimeout(() => {
+                        Array.from(hiddenElement).forEach(text => {
+                            text.classList.add('active')
+                            text.style.opacity = '1'
+                        })
+                        hiddenElement[0].classList.add('move-down')
+                        hiddenElement[1].classList.add('move-up')
+                    }, 500);
+                    text.classList.remove('active')
+                    text.style.opacity = '0'
+                })
+                previousText[0].classList.remove('move-down')
+                previousText[1].classList.remove('move-up')
+                extendedPanel(text,panel)
+                setTimeout(() =>previousText = hiddenElement, 502)
+                console.log('previous tidak sama denga  hidden')
+                return
+            }
+        }
+        previousText = hiddenElement
+    }
+    
+    let previousPanel = null
+    function extendedPanel(text,panel) {
+        let activePanel = document.querySelector(`.${panel}`)
+        // console.log(activePanel)
+        
+        if (previousPanel == null) {
+            activePanel.classList.add('extended')
+            previousPanel = activePanel
+            return
+        }
+
+        if (previousPanel != activePanel) {
+            previousPanel.classList.remove('extended')
+            activePanel.classList.add('extended')
+            previousPanel = activePanel
+            return
+        }
+
+        if (previousPanel == activePanel) {
+            activePanel.classList.remove('extended')
+            previousPanel = null
+            return
+        }
+    }
+</script>
+
+</html>
